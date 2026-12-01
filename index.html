@@ -133,13 +133,12 @@
             <rect x="52" y="64" width="98" height="118" rx="2.5" fill="url(#cardPaper)" filter="url(#envDs2)"/>
             <rect x="52" y="64" width="98" height="118" rx="2.5" fill="none" stroke="#00000018" stroke-width="0.8"/>
             <rect x="58" y="70" width="86" height="106" fill="none" stroke="#C9A34E" stroke-width="0.7" opacity="0.55"/>
-            <!-- Gold lotus crest (no words) -->
             <circle cx="101" cy="112" r="13" fill="none" stroke="#C9A34E" stroke-width="0.9" opacity="0.8"/>
             <path d="M101 102 C105 108, 105 116, 101 122 C97 116, 97 108, 101 102 Z" fill="#C9A34E" opacity="0.85"/>
             <path d="M92 112 C97 108, 105 108, 110 112 C105 116, 97 116, 92 112 Z" fill="#C9A34E" opacity="0.6"/>
           </g>
 
-          <!-- Envelope body with realistic folds & side shading -->
+          <!-- Envelope body -->
           <g filter="url(#envDs1)">
             <path d="M26 146 L174 146 L174 222 Q174 228 168 228 L32 228 Q26 228 26 222 Z" fill="url(#envBody)"/>
             <path d="M26 146 L100 188 L26 222 Z" fill="url(#envSideL)"/>
@@ -156,7 +155,7 @@
             <path d="M26 154 L100 200 L174 154" fill="none" stroke="#4a2e05" stroke-opacity="0.5" stroke-width="1"/>
           </g>
 
-          <!-- Organic wax seal + subtle tap cue (no words) -->
+          <!-- Organic wax seal + tap cue (no words) -->
           <g id="inviteSeal" filter="url(#envDs1)">
             <circle class="seal-ripple" cx="100" cy="183" r="15" fill="none" stroke="#F0D896" stroke-width="1.3"/>
             <path d="M88 188 q0 -7 4 -10 q-2 5 0 9 q3 -6 7 -7 q-2 5 0.5 9 q4 -4 7 -2 q-3 3 -1.5 7 q4 -0.5 5.5 3.5 q-4 1.5 -6.5 -1.5 q1.5 4 -1.5 6.5 q-2.5 -3 -1 -6.5 q-3.5 3 -6.5 0.5 q1.5 -3 3.5 -4.5 q-4.5 0.5 -6 -1.5 q2.5 -2 4.5 -1.5 q-3.5 -1.5 -3 -4.5 z" fill="#4C1119" opacity="0.88"/>
@@ -174,6 +173,79 @@
       </div>
     </button>
   </section>
+
+  <!-- ============ FIRST PAGE: MANCHALA VARI PELLI PILUPU + COUPLE PHOTO ============ -->
+  <section id="couple-hero" class="relative min-h-screen hidden flex-col items-center justify-center text-center px-5 py-12 overflow-hidden bg-[radial-gradient(ellipse_at_top,_#5C1420_0%,_#3A0B12_60%,_#1F0509_100%)]">
+    <div id="petalsLayer" class="petals-layer"></div>
+
+    <div class="relative z-[2] max-w-md w-full mx-auto flex flex-col items-center">
+      <div class="hindi-text font-display text-brass-light/85 text-sm md:text-base tracking-normal mb-2 hero-reveal-item">॥ శుభ వివాహ ఆహ్వానం ॥</div>
+
+      <h1 class="hindi-text font-display text-brass-light text-3xl sm:text-4xl md:text-[42px] leading-tight drop-shadow-[0_4px_18px_rgba(201,163,78,0.45)] hero-reveal-item">
+        మంచాల వారి పెళ్ళి పిలుపు
+      </h1>
+
+      <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-brass-light to-transparent my-4 opacity-75 hero-reveal-item"></div>
+
+      <!-- Edited Couple Photo Frame (Placeholder ready for your image) -->
+      <div class="couple-photo-frame relative w-[250px] h-[320px] sm:w-[280px] sm:h-[360px] rounded-t-full rounded-b-2xl p-[6px] bg-gradient-to-b from-brass-light via-brass to-brass-dark shadow-[0_24px_60px_rgba(0,0,0,0.65)] my-2 hero-reveal-item">
+        <div class="w-full h-full rounded-t-full rounded-b-[12px] overflow-hidden bg-maroon-deep relative flex flex-col items-center justify-center border border-brass-light/30">
+          <!-- Replace src with your edited photo (e.g. ./couple.jpg) -->
+          <img id="couplePhoto" src="" alt="పవన్ మరియు శ్రావణి" class="w-full h-full object-cover hidden">
+          <div id="couplePlaceholder" class="flex flex-col items-center justify-center px-6 text-center">
+            <svg viewBox="0 0 64 64" class="w-14 h-14 text-brass-light/60 mb-3" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="24" cy="24" r="8"/>
+              <circle cx="40" cy="24" r="8"/>
+              <path d="M10 50c0-8 6-14 14-14s14 6 14 14M26 50c0-8 6-14 14-14s14 6 14 14"/>
+            </svg>
+            <span class="font-display text-brass-light/75 text-sm">పవన్ &amp; శ్రావణి</span>
+            <span class="text-[11px] text-brass-light/45 mt-1">Edited Photo Here</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 hero-reveal-item">
+        <div class="font-display text-2xl sm:text-3xl text-cream tracking-wide">పవన్ <span class="text-brass-light mx-1.5">❋</span> శ్రావణి</div>
+        <p class="text-xs sm:text-sm text-brass-light/75 mt-2">మీ రాక మా పెళ్ళికి మరింత శోభను తెస్తుంది</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= HEAVY 3D ENVELOPE OPENING STAGE ================= -->
+<div id="envelopeStage" class="fixed inset-0 z-[850] pointer-events-none hidden">
+  <div id="stageBackdrop" class="absolute inset-0 bg-[#1A0408]/0 transition-colors duration-1000"></div>
+  <div id="stageSparkles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+  <div id="stageEnvelope" class="stage-envelope">
+    <div class="stage-env-inner">
+      <!-- Envelope Back -->
+      <div class="stage-env-back"></div>
+
+      <!-- Rising Invitation Card -->
+      <div id="stageCard" class="stage-card">
+        <div class="stage-card-border"></div>
+        <div class="stage-card-inner-border"></div>
+        <div class="hindi-text font-display text-maroon text-lg sm:text-xl leading-snug">మంచాల వారి పెళ్ళి పిలుపు</div>
+        <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-brass to-transparent my-2.5"></div>
+        <div class="font-display text-maroon-deep text-base sm:text-lg">పవన్ ❋ శ్రావణి</div>
+      </div>
+
+      <!-- Envelope Front Pocket -->
+      <div class="stage-env-front"></div>
+
+      <!-- 3D Top Flap -->
+      <div id="stageFlap" class="stage-env-flap">
+        <div class="stage-flap-front"></div>
+        <div class="stage-flap-back"></div>
+      </div>
+
+      <!-- Wax Seal -->
+      <div id="stageSeal" class="stage-seal">
+        <div class="stage-seal-crest"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ================= DEVOTIONAL DOOR SCENE ================= -->
