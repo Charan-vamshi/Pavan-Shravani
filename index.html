@@ -174,67 +174,50 @@
     </button>
   </section>
 
-  <!-- ============ FIRST PAGE: MANCHALA VARI PELLI PILUPU + COUPLE PHOTO ============ -->
-  <section id="couple-hero" class="relative min-h-screen hidden flex-col items-center justify-center text-center px-5 py-12 overflow-hidden bg-[radial-gradient(ellipse_at_top,_#5C1420_0%,_#3A0B12_60%,_#1F0509_100%)]">
-    <div id="petalsLayer" class="petals-layer"></div>
+  <!-- ============ FIRST PAGE: MANCHALA VARI PELLI PILUPU + INTERACTIVE MOTION HERO ============ -->
+  <section id="couple-hero" class="relative min-h-screen hidden flex-col items-center justify-between text-center px-5 py-10 md:py-14 overflow-hidden bg-maroon-deep">
+    <!-- Full-bleed interactive motion-portrait background -->
+    <div id="coupleMotionWrap" class="couple-motion-wrap">
+      <img id="couplePhoto" src="./couple.jpg" alt="పవన్ మరియు శ్రావణి" class="couple-motion-img">
+      <div class="couple-vignette"></div>
+    </div>
 
-    <div class="relative z-[2] max-w-md w-full mx-auto flex flex-col items-center">
-      <div class="hindi-text font-display text-brass-light/85 text-sm md:text-base tracking-normal mb-2 hero-reveal-item">॥ శుభ వివాహ ఆహ్వానం ॥</div>
+    <!-- Subtle inner gold frame border -->
+    <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-light/30 rounded-xl z-[2]"></div>
 
-      <h1 class="hindi-text font-display text-brass-light text-3xl sm:text-4xl md:text-[42px] leading-tight drop-shadow-[0_4px_18px_rgba(201,163,78,0.45)] hero-reveal-item">
+    <div id="petalsLayer" class="petals-layer z-[3]"></div>
+
+    <!-- Top Title -->
+    <div class="relative z-[4] pt-4 sm:pt-6 hero-reveal-item">
+      <div class="hindi-text font-display text-brass-light/90 text-xs sm:text-sm tracking-normal mb-1.5 [text-shadow:0_2px_10px_rgba(0,0,0,0.8)]">॥ శుభ వివాహ ఆహ్వానం ॥</div>
+      <h1 class="hindi-text font-display text-brass-light text-3xl sm:text-4xl md:text-5xl leading-tight [text-shadow:0_4px_22px_rgba(0,0,0,0.85)]">
         మంచాల వారి పెళ్ళి పిలుపు
       </h1>
+    </div>
 
-      <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-brass-light to-transparent my-4 opacity-75 hero-reveal-item"></div>
-
-      <!-- Edited Couple Photo Frame -->
-      <div class="couple-photo-frame relative w-[250px] h-[320px] sm:w-[280px] sm:h-[360px] rounded-t-full rounded-b-2xl p-[6px] bg-gradient-to-b from-brass-light via-brass to-brass-dark shadow-[0_24px_60px_rgba(0,0,0,0.65)] my-2 hero-reveal-item">
-        <div class="w-full h-full rounded-t-full rounded-b-[12px] overflow-hidden bg-maroon-deep relative border border-brass-light/30">
-          <img id="couplePhoto" src="./couple.jpg" alt="పవన్ మరియు శ్రావణి" class="w-full h-full object-cover object-center">
-        </div>
+    <!-- Bottom Couple Names & Scroll Cue -->
+    <div class="relative z-[4] pb-4 sm:pb-6 hero-reveal-item">
+      <div class="font-display text-2xl sm:text-3xl md:text-4xl text-cream [text-shadow:0_3px_16px_rgba(0,0,0,0.9)]">
+        పవన్ <span class="text-brass-light mx-1.5">❋</span> శ్రావణి
       </div>
-
-      <div class="mt-5 hero-reveal-item">
-        <div class="font-display text-2xl sm:text-3xl text-cream tracking-wide">పవన్ <span class="text-brass-light mx-1.5">❋</span> శ్రావణి</div>
-        <p class="text-xs sm:text-sm text-brass-light/75 mt-2">మీ రాక మా పెళ్ళికి మరింత శోభను తెస్తుంది</p>
+      <p class="text-xs sm:text-sm text-brass-light/85 mt-1.5 [text-shadow:0_2px_10px_rgba(0,0,0,0.85)]">మీ రాక మా పెళ్ళికి మరింత శోభను తెస్తుంది</p>
+      <div class="mt-4 flex justify-center opacity-75">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 text-brass-light animate-bounce" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ================= HEAVY 3D ENVELOPE OPENING STAGE ================= -->
-<div id="envelopeStage" class="fixed inset-0 z-[850] pointer-events-none hidden">
-  <div id="stageBackdrop" class="absolute inset-0 bg-[#1A0408]/0 transition-colors duration-1000"></div>
-  <div id="stageSparkles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-
-  <div id="stageEnvelope" class="stage-envelope">
-    <div class="stage-env-inner">
-      <!-- Envelope Back -->
-      <div class="stage-env-back"></div>
-
-      <!-- Rising Invitation Card -->
-      <div id="stageCard" class="stage-card">
-        <div class="stage-card-border"></div>
-        <div class="stage-card-inner-border"></div>
-        <div class="hindi-text font-display text-maroon text-lg sm:text-xl leading-snug">మంచాల వారి పెళ్ళి పిలుపు</div>
-        <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-brass to-transparent my-2.5"></div>
-        <div class="font-display text-maroon-deep text-base sm:text-lg">పవన్ ❋ శ్రావణి</div>
-      </div>
-
-      <!-- Envelope Front Pocket -->
-      <div class="stage-env-front"></div>
-
-      <!-- 3D Top Flap -->
-      <div id="stageFlap" class="stage-env-flap">
-        <div class="stage-flap-front"></div>
-        <div class="stage-flap-back"></div>
-      </div>
-
-      <!-- Wax Seal -->
-      <div id="stageSeal" class="stage-seal">
-        <div class="stage-seal-crest"></div>
-      </div>
-    </div>
+<!-- ================= REFERENCE LETTER OVERLAY (EXPANDS FROM ENVELOPE) ================= -->
+<div id="letterOverlay" aria-hidden="true">
+  <div id="letterCard">
+    <div id="letterTop">॥ శుభ వివాహ ఆహ్వానం ॥</div>
+    <div id="letterTitle">మంచాల వారి పెళ్ళి పిలుపు</div>
+    <div id="letterRule"></div>
+    <div id="letterNames">పవన్ ❋ శ్రావణి</div>
+    <div id="letterBottom">Pavan &amp; Shravani</div>
   </div>
 </div>
 
