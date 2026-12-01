@@ -166,6 +166,7 @@
   var letterTop = document.getElementById('letterTop');
   var letterBottom = document.getElementById('letterBottom');
   var coupleHero = document.getElementById('couple-hero');
+  var countdownSection = document.getElementById('countdown-section');
   var coupleMotionWrap = document.getElementById('coupleMotionWrap');
   var envelopeOpened = false;
 
@@ -275,6 +276,10 @@
             coupleHero.classList.remove('hidden');
             coupleHero.classList.add('flex');
           }
+          if (countdownSection) {
+            countdownSection.classList.remove('hidden');
+            countdownSection.classList.add('flex');
+          }
           initPetals();
           initInteractiveMotion();
           lockScroll(false);
@@ -294,6 +299,65 @@
           }, 850);
         }, 1000);
       }, 1250);
+    });
+  }
+
+  // 5. LIVE COUNTDOWN (Dec 28, 2026 10:00 AM IST) + SCROLL REVEAL + CALENDAR
+  var WEDDING_TIME = new Date('2026-12-28T10:00:00+05:30').getTime();
+  var cdDays = document.getElementById('cdDays');
+  var cdHours = document.getElementById('cdHours');
+  var cdMinutes = document.getElementById('cdMinutes');
+  var cdSeconds = document.getElementById('cdSeconds');
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function updateCountdown() {
+    var diff = Math.max(0, WEDDING_TIME - Date.now());
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    if (cdDays) cdDays.textContent = pad(d);
+    if (cdHours) cdHours.textContent = pad(h);
+    if (cdMinutes) cdMinutes.textContent = pad(m);
+    if (cdSeconds) cdSeconds.textContent = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  if (countdownSection && 'IntersectionObserver' in window) {
+    var cdObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) countdownSection.classList.add('in-view');
+      });
+    }, { threshold: 0.2 });
+    cdObs.observe(countdownSection);
+  }
+
+  var addToCalBtn = document.getElementById('addToCalBtn');
+  if (addToCalBtn) {
+    addToCalBtn.addEventListener('click', function () {
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Pavan-Shravani//Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20261228T043000Z',
+        'DTEND:20261228T063000Z',
+        'SUMMARY:Pavan & Shravani Wedding (Manchala Vari Pelli Pilupu)',
+        'DESCRIPTION:Shubh Vivah Muhurtham of Chi. Veera Pavan Reddy & Chi. Ku. Sou. Shravani Reddy',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Pavan-Shravani-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
   }
 })();
