@@ -308,6 +308,7 @@
   var cdHours = document.getElementById('cdHours');
   var cdMinutes = document.getElementById('cdMinutes');
   var cdSeconds = document.getElementById('cdSeconds');
+  var cdSecBox = cdSeconds ? cdSeconds.parentElement : null;
 
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -321,9 +322,33 @@
     if (cdHours) cdHours.textContent = pad(h);
     if (cdMinutes) cdMinutes.textContent = pad(m);
     if (cdSeconds) cdSeconds.textContent = pad(s);
+    if (cdSecBox) {
+      cdSecBox.classList.add('tick-glow');
+      setTimeout(function () { cdSecBox.classList.remove('tick-glow'); }, 280);
+    }
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
+  (function initFireflies() {
+    var layer = document.getElementById('firefliesLayer');
+    if (!layer) return;
+    var count = window.innerWidth < 640 ? 18 : 28;
+    for (var i = 0; i < count; i++) {
+      var f = document.createElement('span');
+      f.className = 'firefly';
+      var size = 4 + Math.random() * 6;
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
+      f.style.left = (Math.random() * 96) + '%';
+      f.style.top = (10 + Math.random() * 80) + '%';
+      f.style.setProperty('--dur', (5 + Math.random() * 6) + 's');
+      f.style.setProperty('--fx', Math.round((Math.random() - 0.5) * 60) + 'px');
+      f.style.setProperty('--fy', Math.round(-20 - Math.random() * 50) + 'px');
+      f.style.animationDelay = (-Math.random() * 6) + 's';
+      layer.appendChild(f);
+    }
+  })();
 
   if (countdownSection && 'IntersectionObserver' in window) {
     var cdObs = new IntersectionObserver(function (entries) {

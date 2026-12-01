@@ -457,12 +457,40 @@ body {
 }
 
 .countdown-box {
-  background: linear-gradient(160deg, rgba(92, 19, 30, 0.72) 0%, rgba(36, 6, 11, 0.88) 100%);
-  border: 1px solid rgba(240, 216, 150, 0.38);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(201, 163, 78, 0.14);
-  border-radius: 12px;
+  background: radial-gradient(circle at 50% 25%, rgba(244, 185, 77, 0.2) 0%, rgba(74, 15, 24, 0.78) 65%, rgba(28, 5, 9, 0.92) 100%);
+  border: 1px solid rgba(240, 216, 150, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(232, 150, 31, 0.18), inset 0 0 12px rgba(240, 216, 150, 0.12);
+  border-radius: 14px;
   padding: 14px 6px;
   backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.countdown-box.tick-glow {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(244, 185, 77, 0.42), inset 0 0 16px rgba(240, 216, 150, 0.22);
+}
+
+/* ---------- Ghibli Golden Fireflies ---------- */
+.fireflies-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8D6 0%, #F4B94D 45%, transparent 75%);
+  box-shadow: 0 0 12px rgba(244, 185, 77, 0.85);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fireflyDrift var(--dur, 7s) ease-in-out infinite;
+}
+@keyframes fireflyDrift {
+  0%, 100% { transform: translate(0, 0) scale(0.7); opacity: 0.15; }
+  35% { opacity: 0.95; }
+  50% { transform: translate(var(--fx, 24px), var(--fy, -36px)) scale(1.15); opacity: 0.85; }
+  75% { opacity: 0.35; }
 }
 .cd-num {
   font-family: 'Cormorant Garamond', serif;
