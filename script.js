@@ -137,4 +137,12 @@
       }
     });
   }
+
+  // 4. LUXURY ENVELOPE TAP-TO-OPEN
+  var envelopeBtn = document.getElementById('envelopeBtn');
+  if (envelopeBtn) {
+    envelopeBtn.addEventListener('click', function () {
+      envelopeBtn.classList.add('opened');
+    });
+  }
 })();

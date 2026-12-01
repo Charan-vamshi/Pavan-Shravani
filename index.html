@@ -66,10 +66,78 @@
       <span class="om-dot"></span>
     </div>
 
-    <div class="hero-shloka absolute z-[2] left-1/2 -translate-x-1/2 bottom-16 md:bottom-20 text-center max-w-[92vw] px-4 sm:px-7">
+    <div class="hero-shloka absolute z-[2] left-1/2 -translate-x-1/2 bottom-40 md:bottom-40 text-center max-w-[92vw] px-4 sm:px-7">
       <p class="hindi-text leading-relaxed">వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ ।</p>
       <p class="hindi-text leading-relaxed mt-1">నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ॥</p>
     </div>
+
+    <!-- Luxury Wordless Envelope -->
+    <button id="envelopeBtn" type="button" aria-label="Open Invitation Envelope" class="envelope-btn absolute z-[20] left-1/2 -translate-x-1/2 bottom-6 md:bottom-8 cursor-pointer bg-transparent border-none p-0 outline-none focus-visible:ring-2 focus-visible:ring-brass-light rounded-xl">
+      <div class="envelope-wrap relative w-[136px] h-[94px] md:w-[164px] md:h-[112px]">
+        <!-- Subtle golden aura -->
+        <div class="envelope-aura"></div>
+
+        <svg viewBox="0 0 220 150" class="w-full h-full overflow-visible drop-shadow-[0_18px_32px_rgba(0,0,0,0.65)]">
+          <defs>
+            <linearGradient id="envPaper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFDF7"/>
+              <stop offset="55%" stop-color="#F6E9C9"/>
+              <stop offset="100%" stop-color="#E5CE99"/>
+            </linearGradient>
+            <linearGradient id="envInner" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5C131E"/>
+              <stop offset="100%" stop-color="#3A0B12"/>
+            </linearGradient>
+            <linearGradient id="envGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7E3A1"/>
+              <stop offset="50%" stop-color="#C9A34E"/>
+              <stop offset="100%" stop-color="#8A6420"/>
+            </linearGradient>
+            <radialGradient id="waxSeal" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#B83244"/>
+              <stop offset="55%" stop-color="#7A1E2B"/>
+              <stop offset="100%" stop-color="#3A0B12"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Envelope back -->
+          <rect x="8" y="16" width="204" height="126" rx="8" fill="url(#envInner)" stroke="url(#envGold)" stroke-width="1.6"/>
+
+          <!-- Inner invitation card peeking out on open -->
+          <g id="envCard">
+            <rect x="20" y="24" width="180" height="108" rx="4" fill="#FFFDF8" stroke="url(#envGold)" stroke-width="1.4"/>
+            <rect x="27" y="31" width="166" height="94" rx="2" fill="none" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
+            <!-- Decorative lotus/ornament instead of words -->
+            <circle cx="110" cy="68" r="14" fill="none" stroke="url(#envGold)" stroke-width="1.1"/>
+            <path d="M110 58 C114 64, 114 72, 110 78 C106 72, 106 64, 110 58 Z" fill="url(#envGold)" opacity="0.85"/>
+            <path d="M100 68 C106 64, 114 64, 120 68 C114 72, 106 72, 100 68 Z" fill="url(#envGold)" opacity="0.65"/>
+          </g>
+
+          <!-- Left & Right side folds -->
+          <path d="M8 16 L110 86 L8 142 Z" fill="url(#envPaper)" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
+          <path d="M212 16 L110 86 L212 142 Z" fill="url(#envPaper)" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
+
+          <!-- Bottom fold -->
+          <path d="M8 142 L110 76 L212 142 Z" fill="url(#envPaper)" stroke="url(#envGold)" stroke-width="1.2"/>
+
+          <!-- Top flap (animates open) -->
+          <g id="envFlap">
+            <path d="M8 16 L110 92 L212 16 Z" fill="url(#envPaper)" stroke="url(#envGold)" stroke-width="1.4"/>
+            <path d="M20 20 L110 84 L200 20" fill="none" stroke="rgba(201,163,78,0.4)" stroke-width="0.9"/>
+          </g>
+
+          <!-- Wax seal + pulsing rings (visual cue to tap, no words) -->
+          <g id="envSealGroup">
+            <circle class="seal-ripple" cx="110" cy="86" r="20" fill="none" stroke="#F0D896" stroke-width="1.5"/>
+            <circle class="seal-ripple seal-ripple-delay" cx="110" cy="86" r="20" fill="none" stroke="#F0D896" stroke-width="1.2"/>
+            <circle cx="110" cy="86" r="19" fill="url(#waxSeal)" stroke="url(#envGold)" stroke-width="1.6"/>
+            <circle cx="110" cy="86" r="14" fill="none" stroke="rgba(240,216,150,0.55)" stroke-width="0.9"/>
+            <!-- Subtle heart/diamond crest -->
+            <path d="M110 79 L115 86 L110 93 L105 86 Z" fill="url(#envGold)"/>
+          </g>
+        </svg>
+      </div>
+    </button>
   </section>
 </div>
 
