@@ -45,30 +45,28 @@
     });
   })();
 
-  // 2. PRELOADER
+  // 2. PRELOADER (minimum 2.2s so guests can read the invocation)
   var fill = document.getElementById('loadFill');
   var pct = document.getElementById('loadPct');
   var preloader = document.getElementById('preloader');
-  var doorScene = document.getElementById('door-scene');
   var site = document.getElementById('site');
 
-  var progress = 0;
+  var MIN_PRELOAD_MS = 2200;
+  var startTime = Date.now();
   var loadInterval = setInterval(function () {
-    progress += Math.random() * 18 + 6;
+    var elapsed = Date.now() - startTime;
+    var progress = Math.min(100, (elapsed / MIN_PRELOAD_MS) * 100);
+    if (fill) fill.style.width = progress + '%';
+    if (pct) pct.textContent = 'Loading ' + Math.floor(progress) + '%';
+
     if (progress >= 100) {
-      progress = 100;
       clearInterval(loadInterval);
-      if (fill) fill.style.width = '100%';
-      if (pct) pct.textContent = 'Loading 100%';
       setTimeout(function () {
         if (preloader) preloader.classList.add('hide');
         if (site) site.classList.add('reveal');
-      }, 350);
-      return;
+      }, 300);
     }
-    if (fill) fill.style.width = progress + '%';
-    if (pct) pct.textContent = 'Loading ' + Math.floor(progress) + '%';
-  }, 220);
+  }, 50);
 
   setTimeout(function () {
     if (preloader) preloader.classList.add('hide');
@@ -76,6 +74,7 @@
   }, 6000);
 
   // 3. DEVOTIONAL GATE OPEN + GANESH HERO AUDIO (scoped to #hero only)
+  var doorScene = document.getElementById('door-scene');
   var doorFrame = document.getElementById('doorFrame');
   var bgAudioEl = document.getElementById('bgMusic');
   var heroSection = document.getElementById('hero');

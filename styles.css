@@ -172,7 +172,7 @@ body {
 }
 @media (min-width: 768px) { .hero-shloka { max-width: 420px; } }
 .hero-shloka p {
-  font-family: 'Noto Serif Kannada', 'Cormorant Garamond', serif;
+  font-family: 'Noto Serif Telugu', 'Cormorant Garamond', serif;
   font-style: normal;
   font-weight: 500;
   font-size: clamp(13px, 3.6vw, 17px);
