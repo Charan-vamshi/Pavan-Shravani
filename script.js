@@ -75,13 +75,43 @@
     if (site) site.classList.add('reveal');
   }, 6000);
 
-  // 3. DEVOTIONAL GATE OPEN
+  // 3. DEVOTIONAL GATE OPEN + GANESH HERO AUDIO (scoped to #hero only)
   var doorFrame = document.getElementById('doorFrame');
+  var bgAudioEl = document.getElementById('bgMusic');
+  var heroSection = document.getElementById('hero');
   var opened = false;
+  var heroInView = true;
+
+  function playHeroAudio() {
+    if (!bgAudioEl || !opened || !heroInView) return;
+    bgAudioEl.volume = 0.6;
+    var p = bgAudioEl.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  }
+
+  function pauseHeroAudio() {
+    if (!bgAudioEl || bgAudioEl.paused) return;
+    bgAudioEl.pause();
+  }
+
+  if (heroSection && 'IntersectionObserver' in window) {
+    var heroObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        heroInView = entry.isIntersecting;
+        if (heroInView) {
+          playHeroAudio();
+        } else {
+          pauseHeroAudio();
+        }
+      });
+    }, { threshold: 0.3 });
+    heroObserver.observe(heroSection);
+  }
 
   function openDoor() {
     if (opened) return;
     opened = true;
+    playHeroAudio();
 
     var leftLeaf = document.querySelector('.door-leaf.left');
     var rightLeaf = document.querySelector('.door-leaf.right');
