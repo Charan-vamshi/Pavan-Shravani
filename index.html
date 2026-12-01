@@ -66,74 +66,109 @@
       <span class="om-dot"></span>
     </div>
 
-    <div class="hero-shloka absolute z-[2] left-1/2 -translate-x-1/2 bottom-40 md:bottom-40 text-center max-w-[92vw] px-4 sm:px-7">
+    <div class="hero-shloka absolute z-[2] left-1/2 -translate-x-1/2 bottom-40 md:bottom-32 text-center max-w-[92vw] px-4 sm:px-7">
       <p class="hindi-text leading-relaxed">వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ ।</p>
       <p class="hindi-text leading-relaxed mt-1">నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా ॥</p>
     </div>
 
-    <!-- Luxury Wordless Envelope -->
-    <button id="envelopeBtn" type="button" aria-label="Open Invitation Envelope" class="envelope-btn absolute z-[20] left-1/2 -translate-x-1/2 bottom-6 md:bottom-8 cursor-pointer bg-transparent border-none p-0 outline-none focus-visible:ring-2 focus-visible:ring-brass-light rounded-xl">
-      <div class="envelope-wrap relative w-[136px] h-[94px] md:w-[164px] md:h-[112px]">
-        <!-- Subtle golden aura -->
-        <div class="envelope-aura"></div>
-
-        <svg viewBox="0 0 220 150" class="w-full h-full overflow-visible drop-shadow-[0_18px_32px_rgba(0,0,0,0.65)]">
+    <!-- 3D Realistic Wordless Envelope (Bottom-Right) -->
+    <button id="envelopeBtn" type="button" aria-label="Open Invitation" class="envelope-btn absolute z-[20] right-4 bottom-6 md:right-10 md:bottom-10 group cursor-pointer bg-transparent border-none p-0 outline-none focus-visible:ring-2 focus-visible:ring-brass-light rounded-lg">
+      <div class="envelope-3d-stage">
+        <svg id="inviteCardSvg" viewBox="0 0 200 245" style="overflow:visible;" class="w-[116px] h-auto md:w-[144px]">
           <defs>
-            <linearGradient id="envPaper" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFFDF7"/>
-              <stop offset="55%" stop-color="#F6E9C9"/>
-              <stop offset="100%" stop-color="#E5CE99"/>
+            <linearGradient id="cardPaper" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#FFFEFA"/>
+              <stop offset="100%" stop-color="#F3E6C4"/>
             </linearGradient>
-            <linearGradient id="envInner" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5C131E"/>
-              <stop offset="100%" stop-color="#3A0B12"/>
+            <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E9DAB5"/>
+              <stop offset="55%" stop-color="#DCC48C"/>
+              <stop offset="100%" stop-color="#BC9C5E"/>
             </linearGradient>
-            <linearGradient id="envGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F7E3A1"/>
-              <stop offset="50%" stop-color="#C9A34E"/>
-              <stop offset="100%" stop-color="#8A6420"/>
+            <linearGradient id="envSideL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
             </linearGradient>
-            <radialGradient id="waxSeal" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#B83244"/>
-              <stop offset="55%" stop-color="#7A1E2B"/>
-              <stop offset="100%" stop-color="#3A0B12"/>
+            <linearGradient id="envSideR" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="envTopShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E4A340"/>
+              <stop offset="65%" stop-color="#CC841C"/>
+              <stop offset="100%" stop-color="#93600F"/>
+            </linearGradient>
+            <linearGradient id="flapInner" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#C2A367"/>
+              <stop offset="100%" stop-color="#EBDCB0"/>
+            </linearGradient>
+            <radialGradient id="sealGrad" cx="32%" cy="26%" r="85%">
+              <stop offset="0%" stop-color="#AE3742"/>
+              <stop offset="48%" stop-color="#7C1E2A"/>
+              <stop offset="100%" stop-color="#3B0A10"/>
             </radialGradient>
+            <filter id="envDs1" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#000" flood-opacity="0.45"/>
+            </filter>
+            <filter id="envDs2" x="-60%" y="-60%" width="220%" height="220%">
+              <feDropShadow dx="1" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.5"/>
+            </filter>
           </defs>
 
-          <!-- Envelope back -->
-          <rect x="8" y="16" width="204" height="126" rx="8" fill="url(#envInner)" stroke="url(#envGold)" stroke-width="1.6"/>
+          <!-- Ground shadow -->
+          <ellipse cx="100" cy="236" rx="58" ry="7" fill="#000000" opacity="0.42"/>
 
-          <!-- Inner invitation card peeking out on open -->
-          <g id="envCard">
-            <rect x="20" y="24" width="180" height="108" rx="4" fill="#FFFDF8" stroke="url(#envGold)" stroke-width="1.4"/>
-            <rect x="27" y="31" width="166" height="94" rx="2" fill="none" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
-            <!-- Decorative lotus/ornament instead of words -->
-            <circle cx="110" cy="68" r="14" fill="none" stroke="url(#envGold)" stroke-width="1.1"/>
-            <path d="M110 58 C114 64, 114 72, 110 78 C106 72, 106 64, 110 58 Z" fill="url(#envGold)" opacity="0.85"/>
-            <path d="M100 68 C106 64, 114 64, 120 68 C114 72, 106 72, 100 68 Z" fill="url(#envGold)" opacity="0.65"/>
+          <!-- Back flap (visible when opened) -->
+          <g id="inviteFlapBack">
+            <path d="M26 146 L100 94 L174 146 Z" fill="url(#flapInner)"/>
+            <path d="M26 146 L100 94 L174 146" fill="none" stroke="#00000030" stroke-width="1"/>
           </g>
 
-          <!-- Left & Right side folds -->
-          <path d="M8 16 L110 86 L8 142 Z" fill="url(#envPaper)" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
-          <path d="M212 16 L110 86 L212 142 Z" fill="url(#envPaper)" stroke="rgba(201,163,78,0.45)" stroke-width="0.9"/>
-
-          <!-- Bottom fold -->
-          <path d="M8 142 L110 76 L212 142 Z" fill="url(#envPaper)" stroke="url(#envGold)" stroke-width="1.2"/>
-
-          <!-- Top flap (animates open) -->
-          <g id="envFlap">
-            <path d="M8 16 L110 92 L212 16 Z" fill="url(#envPaper)" stroke="url(#envGold)" stroke-width="1.4"/>
-            <path d="M20 20 L110 84 L200 20" fill="none" stroke="rgba(201,163,78,0.4)" stroke-width="0.9"/>
+          <!-- Inner tilted luxury card -->
+          <g id="inviteCardInner" transform="rotate(-7 100 140)">
+            <rect x="52" y="64" width="98" height="118" rx="2.5" fill="url(#cardPaper)" filter="url(#envDs2)"/>
+            <rect x="52" y="64" width="98" height="118" rx="2.5" fill="none" stroke="#00000018" stroke-width="0.8"/>
+            <rect x="58" y="70" width="86" height="106" fill="none" stroke="#C9A34E" stroke-width="0.7" opacity="0.55"/>
+            <!-- Gold lotus crest (no words) -->
+            <circle cx="101" cy="112" r="13" fill="none" stroke="#C9A34E" stroke-width="0.9" opacity="0.8"/>
+            <path d="M101 102 C105 108, 105 116, 101 122 C97 116, 97 108, 101 102 Z" fill="#C9A34E" opacity="0.85"/>
+            <path d="M92 112 C97 108, 105 108, 110 112 C105 116, 97 116, 92 112 Z" fill="#C9A34E" opacity="0.6"/>
           </g>
 
-          <!-- Wax seal + pulsing rings (visual cue to tap, no words) -->
-          <g id="envSealGroup">
-            <circle class="seal-ripple" cx="110" cy="86" r="20" fill="none" stroke="#F0D896" stroke-width="1.5"/>
-            <circle class="seal-ripple seal-ripple-delay" cx="110" cy="86" r="20" fill="none" stroke="#F0D896" stroke-width="1.2"/>
-            <circle cx="110" cy="86" r="19" fill="url(#waxSeal)" stroke="url(#envGold)" stroke-width="1.6"/>
-            <circle cx="110" cy="86" r="14" fill="none" stroke="rgba(240,216,150,0.55)" stroke-width="0.9"/>
-            <!-- Subtle heart/diamond crest -->
-            <path d="M110 79 L115 86 L110 93 L105 86 Z" fill="url(#envGold)"/>
+          <!-- Envelope body with realistic folds & side shading -->
+          <g filter="url(#envDs1)">
+            <path d="M26 146 L174 146 L174 222 Q174 228 168 228 L32 228 Q26 228 26 222 Z" fill="url(#envBody)"/>
+            <path d="M26 146 L100 188 L26 222 Z" fill="url(#envSideL)"/>
+            <path d="M174 146 L100 188 L174 222 Z" fill="url(#envSideR)"/>
+            <path d="M26 146 L174 146 L174 160 L26 160 Z" fill="url(#envTopShade)"/>
+            <path d="M26 222 L100 188 L174 222" fill="none" stroke="#00000030" stroke-width="1"/>
+            <path d="M26 146 L174 146" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.8"/>
+          </g>
+
+          <!-- Front flap -->
+          <g id="inviteFlap">
+            <path d="M26 146 L100 192 L174 146 L174 154 L100 200 L26 154 Z" fill="url(#flapGrad)" filter="url(#envDs1)"/>
+            <path d="M26 146 L100 192 L174 146" fill="none" stroke="#FFF3D6" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M26 154 L100 200 L174 154" fill="none" stroke="#4a2e05" stroke-opacity="0.5" stroke-width="1"/>
+          </g>
+
+          <!-- Organic wax seal + subtle tap cue (no words) -->
+          <g id="inviteSeal" filter="url(#envDs1)">
+            <circle class="seal-ripple" cx="100" cy="183" r="15" fill="none" stroke="#F0D896" stroke-width="1.3"/>
+            <path d="M88 188 q0 -7 4 -10 q-2 5 0 9 q3 -6 7 -7 q-2 5 0.5 9 q4 -4 7 -2 q-3 3 -1.5 7 q4 -0.5 5.5 3.5 q-4 1.5 -6.5 -1.5 q1.5 4 -1.5 6.5 q-2.5 -3 -1 -6.5 q-3.5 3 -6.5 0.5 q1.5 -3 3.5 -4.5 q-4.5 0.5 -6 -1.5 q2.5 -2 4.5 -1.5 q-3.5 -1.5 -3 -4.5 z" fill="#4C1119" opacity="0.88"/>
+            <circle cx="100" cy="183" r="13.5" fill="url(#sealGrad)"/>
+            <circle cx="100" cy="183" r="13.5" fill="none" stroke="#2E080D" stroke-width="0.6" opacity="0.55"/>
+            <ellipse cx="94.5" cy="176.5" rx="4.2" ry="2.6" fill="#ffffff" opacity="0.22"/>
+            <path d="M100 177 L104 183 L100 189 L96 183 Z" fill="#E9B65E" opacity="0.9"/>
+          </g>
+
+          <!-- Subtle animated tap hand icon (wordless invitation) -->
+          <g id="envTapHand" class="env-tap-hand" transform="translate(114, 188)">
+            <path d="M8 14V5.5a1.8 1.8 0 0 1 3.6 0v5M11.6 9.5V4.5a1.8 1.8 0 0 1 3.6 0v6.2M15.2 10.2V6.5a1.8 1.8 0 0 1 3.6 0v6.8c0 3.8-2.6 7-7 7s-6.3-1.9-7.7-4.2L2.4 13.8c-.6-1-.2-2.2.7-2.7.8-.4 1.8-.1 2.4.6L8 14.5" fill="#F0D896" fill-opacity="0.18" stroke="#F0D896" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </g>
         </svg>
       </div>
