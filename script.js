@@ -189,7 +189,7 @@
   function smallFonts(w) { setFonts(w * 0.13, w * 0.10); }
   function fullFonts() {
     var w = window.innerWidth;
-    setFonts(Math.min(w * 0.105, 50), Math.min(w * 0.068, 30));
+    setFonts(Math.min(w * 0.105, 50), Math.min(w * 0.085, 40));
   }
 
   function initPetals() {
