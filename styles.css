@@ -355,8 +355,7 @@ body {
 }
 #letterBottom {
   bottom: 14%;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
+  font-family: 'Noto Serif Telugu', serif;
   color: #7A1E2B;
 }
 #letterCard.full #letterTop,
@@ -398,10 +397,10 @@ body {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(32, 6, 10, 0.78) 0%,
-    rgba(58, 11, 18, 0.25) 28%,
-    rgba(58, 11, 18, 0.12) 55%,
-    rgba(28, 5, 9, 0.86) 100%
+    rgba(28, 5, 9, 0.88) 0%,
+    rgba(58, 11, 18, 0.28) 28%,
+    rgba(58, 11, 18, 0.14) 52%,
+    rgba(24, 4, 8, 0.94) 100%
   );
   pointer-events: none;
 }
