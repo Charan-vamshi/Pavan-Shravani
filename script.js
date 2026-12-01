@@ -12,11 +12,18 @@
       return window.innerWidth >= 768 ? DESKTOP_SRC : MOBILE_SRC;
     }
 
+    function applySlowMo() {
+      video.defaultPlaybackRate = 0.7;
+      video.playbackRate = 0.7;
+    }
+
     function tryPlay() {
+      applySlowMo();
       var p = video.play();
       if (p && typeof p.catch === 'function') {
         p.catch(function () {
           var resume = function () {
+            applySlowMo();
             video.play().catch(function () {});
             document.removeEventListener('touchstart', resume);
             document.removeEventListener('click', resume);
@@ -29,6 +36,7 @@
 
     video.src = pick();
     video.addEventListener('loadedmetadata', tryPlay);
+    video.addEventListener('play', applySlowMo);
     tryPlay();
 
     var resizeTimer;
