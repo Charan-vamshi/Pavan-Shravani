@@ -389,6 +389,7 @@ body {
 }
 .countdown-motion-img {
   object-position: center 22%;
+  filter: sepia(0.18) saturate(1.12) contrast(1.06) brightness(0.88);
 }
 @keyframes coupleKenBurns {
   0% { transform: scale(1.02) translate3d(0, 0, 0); }
