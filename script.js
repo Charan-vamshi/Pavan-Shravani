@@ -302,8 +302,8 @@
     });
   }
 
-  // 5. LIVE COUNTDOWN (Dec 28, 2026 10:00 AM IST) + SCROLL REVEAL + CALENDAR
-  var WEDDING_TIME = new Date('2026-12-28T10:00:00+05:30').getTime();
+  // 5. LIVE COUNTDOWN (Dec 28, 2026 9:30 AM IST) + SCROLL REVEAL + CALENDAR
+  var WEDDING_TIME = new Date('2026-12-28T09:30:00+05:30').getTime();
   var cdDays = document.getElementById('cdDays');
   var cdHours = document.getElementById('cdHours');
   var cdMinutes = document.getElementById('cdMinutes');
@@ -367,8 +367,8 @@
         'VERSION:2.0',
         'PRODID:-//Pavan-Shravani//Wedding//EN',
         'BEGIN:VEVENT',
-        'DTSTART:20261228T043000Z',
-        'DTEND:20261228T063000Z',
+        'DTSTART:20261228T040000Z',
+        'DTEND:20261228T060000Z',
         'SUMMARY:Pavan & Shravani Wedding (Manchala Vari Pelli Pilupu)',
         'DESCRIPTION:Shubh Vivah Muhurtham of Chi. Veera Pavan Reddy & Chi. Ku. Sou. Shravani Reddy',
         'END:VEVENT',
