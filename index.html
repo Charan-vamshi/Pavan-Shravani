@@ -267,19 +267,89 @@
     </div>
   </section>
 
-  <!-- ============ THIRD PAGE: BRIDE PORTRAIT ============ -->
-  <section id="bride-section" class="relative min-h-screen hidden flex-col items-center justify-between text-center px-5 py-8 md:py-12 overflow-hidden bg-[radial-gradient(ellipse_at_center,_#58121E_0%,_#350810_55%,_#1A0307_100%)]">
-    <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-light/30 rounded-xl z-[2]"></div>
-
-    <div class="relative z-[3] pt-2 sm:pt-4 max-w-lg w-full mx-auto">
-      <div class="hindi-text font-display text-brass-light text-sm sm:text-base font-semibold mb-1 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)] reveal-up">॥ పెళ్ళికూతురు ॥</div>
-      <h2 class="hindi-text font-display text-brass-light text-3xl sm:text-4xl font-bold leading-snug [text-shadow:0_4px_20px_rgba(0,0,0,0.95)] reveal-up">
-        చి.కుం.సౌ. శ్రావణి రెడ్డి
-      </h2>
+  <!-- ============ THIRD PAGE: ROYAL SCROLL (MUHURTHAM & VRATHAM/RECEPTION) ============ -->
+  <section id="events-section" class="relative min-h-screen hidden flex-col items-center justify-center text-center px-4 sm:px-6 py-10 overflow-hidden bg-[radial-gradient(ellipse_at_center,_#5C1420_0%,_#350810_60%,_#1A0307_100%)]">
+    <!-- Subtle rotating gold mandala watermark -->
+    <div class="countdown-mandala" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="w-full h-full">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#C9A34E" stroke-width="0.6" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="72" fill="none" stroke="#C9A34E" stroke-width="0.8"/>
+        <polygon points="100,14 122,78 186,100 122,122 100,186 78,122 14,100 78,78" fill="none" stroke="#C9A34E" stroke-width="0.6"/>
+        <polygon points="100,14 122,78 186,100 122,122 100,186 78,122 14,100 78,78" fill="none" stroke="#C9A34E" stroke-width="0.6" transform="rotate(45 100 100)"/>
+      </svg>
     </div>
 
-    <div class="relative z-[3] pb-4 sm:pb-6 max-w-md w-full mx-auto reveal-up">
-      <p class="text-sm sm:text-base font-medium text-cream/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)]">మీ ఆశీస్సులతో నూతన జీవితంలోకి అడుగుపెడుతున్నాము</p>
+    <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-light/25 rounded-xl z-[1]"></div>
+
+    <!-- Royal Unrolling Scroll -->
+    <div class="royal-scroll-wrap relative z-[3] w-full max-w-[420px] mx-auto">
+      <!-- Top Brass Roller -->
+      <div class="scroll-roller scroll-roller-top">
+        <span class="roller-knob left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob right"></span>
+      </div>
+
+      <!-- Unrolling Parchment Body -->
+      <div class="scroll-body">
+        <div class="scroll-paper">
+          <div class="scroll-inner-border"></div>
+          <div class="scroll-corner tl"></div>
+          <div class="scroll-corner tr"></div>
+          <div class="scroll-corner bl"></div>
+          <div class="scroll-corner br"></div>
+
+          <div class="scroll-content">
+            <div class="hindi-text font-display text-maroon text-xs sm:text-sm font-semibold tracking-normal">॥ శుభ వివాహ వేడుకలు ॥</div>
+
+            <!-- Event 1: Muhurtham -->
+            <div class="event-block mt-3">
+              <h3 class="hindi-text font-display text-maroon-deep text-xl sm:text-2xl font-bold">ముహూర్తం</h3>
+              <p class="text-xs sm:text-sm font-semibold text-maroon mt-1">డిసెంబర్ 28, 2026 • ఉదయం 9:30 గం॥</p>
+              <p class="text-xs sm:text-sm text-ink/85 mt-1 leading-relaxed px-2">
+                శ్రీ బాలాజీ కన్వెన్షన్ హాల్,<br>రైత భవన్ ప్రాంగణం, రాయచూరు
+              </p>
+              <button type="button" class="scroll-map-btn mt-2.5" aria-disabled="true">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+                <span>Google Maps</span>
+              </button>
+            </div>
+
+            <!-- Ornamental Divider -->
+            <div class="flex items-center justify-center gap-3 my-4">
+              <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-brass"></span>
+              <span class="text-brass-dark text-sm">❋</span>
+              <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-brass"></span>
+            </div>
+
+            <!-- Event 2: Vratham & Reception -->
+            <div class="event-block">
+              <h3 class="hindi-text font-display text-maroon-deep text-xl sm:text-2xl font-bold">వ్రతం &amp; రిసెప్షన్</h3>
+              <p class="text-xs sm:text-sm font-semibold text-maroon mt-1">డిసెంబర్ 30, 2026 • ఉదయం 10:30 గం॥ నుండి</p>
+              <p class="text-xs sm:text-sm text-ink/85 mt-1 leading-relaxed px-2">
+                శాంభవి గుడి, బాపురం
+              </p>
+              <button type="button" class="scroll-map-btn mt-2.5" aria-disabled="true">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+                <span>Google Maps</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Brass Roller -->
+      <div class="scroll-roller scroll-roller-bottom">
+        <span class="roller-knob left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob right"></span>
+      </div>
     </div>
   </section>
 </div>

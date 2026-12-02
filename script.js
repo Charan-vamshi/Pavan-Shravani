@@ -167,7 +167,7 @@
   var letterBottom = document.getElementById('letterBottom');
   var coupleHero = document.getElementById('couple-hero');
   var countdownSection = document.getElementById('countdown-section');
-  var brideSection = document.getElementById('bride-section');
+  var eventsSection = document.getElementById('events-section');
   var coupleMotionWrap = document.getElementById('coupleMotionWrap');
   var envelopeOpened = false;
 
@@ -281,9 +281,9 @@
             countdownSection.classList.remove('hidden');
             countdownSection.classList.add('flex');
           }
-          if (brideSection) {
-            brideSection.classList.remove('hidden');
-            brideSection.classList.add('flex');
+          if (eventsSection) {
+            eventsSection.classList.remove('hidden');
+            eventsSection.classList.add('flex');
           }
           initPetals();
           initInteractiveMotion();
@@ -362,7 +362,7 @@
       });
     }, { threshold: 0.2 });
     if (countdownSection) cdObs.observe(countdownSection);
-    if (brideSection) cdObs.observe(brideSection);
+    if (eventsSection) cdObs.observe(eventsSection);
   }
 
   var addToCalBtn = document.getElementById('addToCalBtn');
