@@ -388,8 +388,7 @@ body {
   will-change: transform;
 }
 .countdown-motion-img {
-  object-position: 42% 30%;
-  filter: sepia(0.22) saturate(0.95) contrast(1.06) brightness(0.88);
+  object-position: center 26%;
 }
 @keyframes coupleKenBurns {
   0% { transform: scale(1.02) translate3d(0, 0, 0); }
