@@ -77,10 +77,15 @@
   var doorScene = document.getElementById('door-scene');
   var doorFrame = document.getElementById('doorFrame');
   var bgAudioEl = document.getElementById('bgMusic');
+  var weddingAudioEl = document.getElementById('weddingMusic');
+  var musicToggleBtn = document.getElementById('musicToggleBtn');
+  var musicIconOn = document.getElementById('musicIconOn');
+  var musicIconOff = document.getElementById('musicIconOff');
   var heroSection = document.getElementById('hero');
   var heroVideo = document.getElementById('heroVideo');
   var opened = false;
   var audioFadeTimer = null;
+  var weddingFadeTimer = null;
 
   function playHeroAudio() {
     if (!bgAudioEl) return;
@@ -100,7 +105,6 @@
     audioFadeTimer = setInterval(function () {
       step++;
       var progress = step / steps;
-      // Gentle cosine slope fade
       var curve = 0.5 * (1 + Math.cos(Math.PI * progress));
       bgAudioEl.volume = Math.max(0, startVol * curve);
       if (step >= steps) {
@@ -110,6 +114,47 @@
         bgAudioEl.volume = 0;
       }
     }, (durationMs || 2000) / steps);
+  }
+
+  // Smooth slope fade-in for scrollable wedding pages BGM
+  function fadeInWeddingAudio(durationMs) {
+    if (!weddingAudioEl) return;
+    if (weddingFadeTimer) clearInterval(weddingFadeTimer);
+    weddingAudioEl.volume = 0;
+    var p = weddingAudioEl.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+    var targetVol = 0.55;
+    var steps = 40;
+    var step = 0;
+    weddingFadeTimer = setInterval(function () {
+      step++;
+      var progress = step / steps;
+      var curve = 0.5 * (1 - Math.cos(Math.PI * progress));
+      weddingAudioEl.volume = Math.min(targetVol, targetVol * curve);
+      if (step >= steps) {
+        clearInterval(weddingFadeTimer);
+        weddingFadeTimer = null;
+      }
+    }, (durationMs || 2200) / steps);
+  }
+
+  function updateMusicIcon() {
+    if (!weddingAudioEl || !musicIconOn || !musicIconOff) return;
+    var paused = weddingAudioEl.paused;
+    musicIconOn.classList.toggle('hidden', paused);
+    musicIconOff.classList.toggle('hidden', !paused);
+  }
+
+  if (musicToggleBtn && weddingAudioEl) {
+    musicToggleBtn.addEventListener('click', function () {
+      if (weddingAudioEl.paused) {
+        weddingAudioEl.volume = 0.55;
+        weddingAudioEl.play().catch(function () {});
+      } else {
+        weddingAudioEl.pause();
+      }
+      updateMusicIcon();
+    });
   }
 
   function openDoor() {
@@ -236,8 +281,13 @@
       envelopeBtn.style.pointerEvents = 'none';
       if (envTapHand) envTapHand.style.opacity = '0';
 
-      // Smooth slope fade-out of Ganesh mantra audio
+      // Smooth slope crossfade: Ganesh mantra out, wedding BGM in
       fadeOutHeroAudio(2200);
+      fadeInWeddingAudio(2200);
+      if (musicToggleBtn) {
+        musicToggleBtn.classList.remove('hidden');
+        musicToggleBtn.classList.add('flex');
+      }
 
       // Step 1: Seal lifts off & front flap folds up
       envelopeBtn.classList.add('opened');
