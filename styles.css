@@ -1,6 +1,7 @@
 html, body { height: 100%; margin: 0; overflow-x: hidden; }
-html { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; }
+html { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; scroll-snap-type: y mandatory; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+.snap-section { scroll-snap-align: start; scroll-snap-stop: always; }
 body {
   font-size: 17px;
   line-height: 1.7;
