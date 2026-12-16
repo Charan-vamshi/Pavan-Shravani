@@ -206,7 +206,7 @@
     <!-- Top Title -->
     <div class="relative z-[4] pt-4 sm:pt-6 hero-reveal-item max-w-[94vw]">
       <div class="hindi-text font-display text-brass-light text-base sm:text-lg md:text-xl font-semibold tracking-normal mb-2 [text-shadow:0_2px_14px_rgba(0,0,0,0.9)]">॥ శుభ వివాహ ఆహ్వానము ॥</div>
-      <h1 class="hindi-text font-display text-brass-light text-4xl sm:text-5xl md:text-6xl font-bold leading-tight [text-shadow:0_4px_24px_rgba(0,0,0,0.95)]">
+      <h1 class="hindi-text font-display gold-shimmer-text text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
         మంచాల వారి పెళ్ళి పిలుపు
       </h1>
     </div>
@@ -266,7 +266,7 @@
           <div id="cdMinutes" class="cd-num">00</div>
           <div class="cd-label">నిమిషాలు</div>
         </div>
-        <div class="countdown-box">
+        <div id="cdSecondsBox" class="countdown-box">
           <div id="cdSeconds" class="cd-num">00</div>
           <div class="cd-label">సెకన్లు</div>
         </div>
@@ -293,8 +293,16 @@
 
     <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-light/30 rounded-xl z-[2]"></div>
 
-    <!-- Royal Unrolling Scroll -->
-    <div class="royal-scroll-wrap relative z-[3] w-full max-w-[390px] mx-auto">
+    <!-- Royal Unrolling Scroll (King's Era) -->
+    <div id="royalScrollWrap" class="royal-scroll-wrap relative z-[3] w-full max-w-[390px] mx-auto">
+      <!-- Crimson Silk Ribbon & Wax Seal (unties as scroll opens) -->
+      <div class="scroll-ribbon-band" aria-hidden="true">
+        <div class="scroll-ribbon-strip"></div>
+        <div class="scroll-wax-seal">
+          <div class="scroll-wax-crest"></div>
+        </div>
+      </div>
+
       <!-- Top Brass Roller -->
       <div class="scroll-roller scroll-roller-top">
         <span class="roller-knob left"></span>
