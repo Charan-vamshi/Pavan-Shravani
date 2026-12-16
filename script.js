@@ -272,14 +272,6 @@
     coupleHero.addEventListener('touchmove', function (e) {
       if (e.touches && e.touches[0]) tilt(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
-
-    // Subtle mobile tilt parallax when DeviceOrientation is permitted
-    window.addEventListener('deviceorientation', function (e) {
-      if (e.gamma == null || e.beta == null) return;
-      var gx = Math.max(-1, Math.min(1, e.gamma / 25));
-      var gy = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
-      coupleMotionWrap.style.transform = 'translate3d(' + (-gx * 10) + 'px, ' + (-gy * 8) + 'px, 0) scale(1.02)';
-    }, { passive: true });
   }
 
   if (envelopeBtn && letterOverlay && letterCard) {
@@ -416,15 +408,9 @@
   if ('IntersectionObserver' in window) {
     var cdObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in-view');
-        if (entry.target === eventsSection && !eventsSection.classList.contains('scroll-unrolled')) {
-          setTimeout(function () {
-            eventsSection.classList.add('scroll-unrolled');
-          }, 320);
-        }
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.2 });
     if (countdownSection) cdObs.observe(countdownSection);
     if (eventsSection) cdObs.observe(eventsSection);
   }
