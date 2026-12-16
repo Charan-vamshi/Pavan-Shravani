@@ -1,13 +1,26 @@
-html, body { height: 100%; margin: 0; overflow-x: hidden; }
-html { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; scroll-snap-type: y mandatory; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
-.snap-section { scroll-snap-align: start; scroll-snap-stop: always; }
+html {
+  margin: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overflow-x: clip;
+}
 body {
+  margin: 0;
+  overflow-x: clip;
   font-size: 17px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background: #3A0B12;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .hindi-text {
